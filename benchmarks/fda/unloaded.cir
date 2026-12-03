@@ -1,0 +1,468 @@
+.title Fixed-generator LVT FDA TT 27C
+.lib "@SKY130_MODEL_LIBRARY@" tt
+.temp 27
+VDD1 /VDD 0 1.8
+VSS1 /VSS 0 0
+XSC6 Net-_SC1-Pad1_ /Vb /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=1.0 m=19 nf=1
+XSC7 Net-_SC4-Pad2_ /Vc Net-_SC1-Pad1_ /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=0.6 m=8 nf=1
+XSC8 Net-_SC4-Pad2_ /Vd Net-_SC8-Pad3_ /VSS sky130_fd_pr__nfet_01v8_lvt w=12.0 l=0.62 m=1 nf=1
+XSC9 Net-_SC8-Pad3_ /Va /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=3 nf=1
+XSC13 Net-_SC12-Pad3_ /Va /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=3 nf=1
+XSC12 Net-_SC11-Pad1_ /Vd Net-_SC12-Pad3_ /VSS sky130_fd_pr__nfet_01v8_lvt w=12.0 l=0.62 m=1 nf=1
+XSC15 /Vout2 /Ve /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=34.5 l=0.7 m=1 nf=1
+XSC14 /Vout2 Net-_SC11-Pad1_ /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=8.4 l=0.48 m=4 nf=1
+XSC11 Net-_SC11-Pad1_ /Vc Net-_SC10-Pad1_ /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=0.6 m=8 nf=1
+XSC10 Net-_SC10-Pad1_ /Vb /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=1.0 m=19 nf=1
+XSC2 Net-_SC1-Pad3_ /Va /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=5 nf=1
+XSC1 Net-_SC1-Pad1_ /Vinp Net-_SC1-Pad3_ /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=9 nf=1
+XSC3 Net-_SC10-Pad1_ /Vinn Net-_SC1-Pad3_ /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=9 nf=1
+XSC5 /Vout1 /Ve /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=34.5 l=0.7 m=1 nf=1
+XSC4 /Vout1 Net-_SC4-Pad2_ /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=8.4 l=0.48 m=4 nf=1
+VGP /VDD vg_supply 0
+.subckt generator /VDD /VSS /Va /Vb /Vc /Vd /Ve
+XSC13 /Ve /Ve /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=4.61016233389 nf=1
+XSC11 Net-_SC11-Pad1_ /Vb /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=19.5 l=14.0 m=153.99589045235 nf=1
+XSC12 /Ve /Vc Net-_SC11-Pad1_ /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=1.0 m=1.63734825776 nf=1
+XSC8 Net-_SC8-Pad1_ /Vb /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=19.5 l=14.0 m=153.99589045235 nf=1
+XSC3 Net-_I1-Pad2_ Net-_I1-Pad2_ /Vc /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=1.0 m=49.38604307774 nf=1
+XSC10 /Va /Vd Net-_SC10-Pad3_ /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=3.0376177571 nf=1
+XSC7 Net-_SC10-Pad3_ /Va /VSS /VSS sky130_fd_pr__nfet_01v8_lvt w=16.0 l=1.0 m=2.73642070261 nf=1
+XSC6 /Vd Net-_SC5-Pad1_ /Va /VSS sky130_fd_pr__nfet_01v8_lvt w=19.5 l=14.0 m=7.37950741633 nf=1
+XSC5 Net-_SC5-Pad1_ Net-_SC5-Pad1_ /Vd /VSS sky130_fd_pr__nfet_01v8_lvt w=19.5 l=0.375 m=88.58906439113 nf=1
+XSC4 /Vb /Vc Net-_SC1-Pad1_ /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=1.0 m=1.75432694834 nf=1
+XSC1 Net-_SC1-Pad1_ /Vb /VDD /VDD sky130_fd_pr__pfet_01v8_lvt w=19.5 l=14.0 m=153.99589045235 nf=1
+XSC2 /Vc Net-_I1-Pad2_ /Vb /VDD sky130_fd_pr__pfet_01v8_lvt w=16.0 l=1.0 m=0.92010401253 nf=1
+XSC9 Net-_SC5-Pad1_ /Vc Net-_SC8-Pad1_ /VDD sky130_fd_pr__pfet_01v8_lvt w=19.5 l=14.0 m=27.19107231044 nf=1
+VREFSENSE Net-_I1-Pad2_ iref_sink 0
+I1 iref_sink /VSS DC 100u
+.ends generator
+XGEN vg_supply /VSS /Va /Vb /Vc /Vd /Ve generator
+VCM1 vcm 0 0.785
+VDIFF vdiff 0 DC 0 AC 1
+EINP /Vinp vcm vdiff 0 0.5
+EINN /Vinn vcm vdiff 0 -0.5
+EDIFF vdout 0 /Vout1 /Vout2 1
+ECM1 cmhalf 0 /Vout1 0 0.5
+ECM2 vocm cmhalf /Vout2 0 0.5
+.control
+op
+echo BENCH_DC_OP_BEGIN_V1
+set numdgt=12
+let dcop_sc6_id = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[id]
+print dcop_sc6_id
+let dcop_sc6_vds = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[vds]
+print dcop_sc6_vds
+let dcop_sc6_vdsat = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+print dcop_sc6_vdsat
+let dcop_sc6_vgs = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[vgs]
+print dcop_sc6_vgs
+let dcop_sc6_vth = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[vth]
+print dcop_sc6_vth
+let dcop_sc6_vgsteff = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[vgsteff]
+print dcop_sc6_vgsteff
+let dcop_sc6_gm = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[gm]
+print dcop_sc6_gm
+let dcop_sc6_gds = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[gds]
+print dcop_sc6_gds
+let dcop_sc6_m = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[m]
+print dcop_sc6_m
+let dcop_sc6_nf = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[nf]
+print dcop_sc6_nf
+let dcop_sc6_w = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[w]
+print dcop_sc6_w
+let dcop_sc6_l = @m.xsc6.msky130_fd_pr__pfet_01v8_lvt[l]
+print dcop_sc6_l
+let dcop_sc7_id = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[id]
+print dcop_sc7_id
+let dcop_sc7_vds = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[vds]
+print dcop_sc7_vds
+let dcop_sc7_vdsat = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+print dcop_sc7_vdsat
+let dcop_sc7_vgs = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[vgs]
+print dcop_sc7_vgs
+let dcop_sc7_vth = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[vth]
+print dcop_sc7_vth
+let dcop_sc7_vgsteff = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[vgsteff]
+print dcop_sc7_vgsteff
+let dcop_sc7_gm = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[gm]
+print dcop_sc7_gm
+let dcop_sc7_gds = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[gds]
+print dcop_sc7_gds
+let dcop_sc7_m = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[m]
+print dcop_sc7_m
+let dcop_sc7_nf = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[nf]
+print dcop_sc7_nf
+let dcop_sc7_w = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[w]
+print dcop_sc7_w
+let dcop_sc7_l = @m.xsc7.msky130_fd_pr__pfet_01v8_lvt[l]
+print dcop_sc7_l
+let dcop_sc8_id = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc8_id
+let dcop_sc8_vds = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc8_vds
+let dcop_sc8_vdsat = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc8_vdsat
+let dcop_sc8_vgs = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc8_vgs
+let dcop_sc8_vth = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc8_vth
+let dcop_sc8_vgsteff = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc8_vgsteff
+let dcop_sc8_gm = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc8_gm
+let dcop_sc8_gds = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc8_gds
+let dcop_sc8_m = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc8_m
+let dcop_sc8_nf = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc8_nf
+let dcop_sc8_w = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc8_w
+let dcop_sc8_l = @m.xsc8.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc8_l
+let dcop_sc9_id = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc9_id
+let dcop_sc9_vds = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc9_vds
+let dcop_sc9_vdsat = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc9_vdsat
+let dcop_sc9_vgs = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc9_vgs
+let dcop_sc9_vth = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc9_vth
+let dcop_sc9_vgsteff = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc9_vgsteff
+let dcop_sc9_gm = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc9_gm
+let dcop_sc9_gds = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc9_gds
+let dcop_sc9_m = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc9_m
+let dcop_sc9_nf = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc9_nf
+let dcop_sc9_w = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc9_w
+let dcop_sc9_l = @m.xsc9.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc9_l
+let dcop_sc13_id = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc13_id
+let dcop_sc13_vds = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc13_vds
+let dcop_sc13_vdsat = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc13_vdsat
+let dcop_sc13_vgs = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc13_vgs
+let dcop_sc13_vth = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc13_vth
+let dcop_sc13_vgsteff = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc13_vgsteff
+let dcop_sc13_gm = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc13_gm
+let dcop_sc13_gds = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc13_gds
+let dcop_sc13_m = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc13_m
+let dcop_sc13_nf = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc13_nf
+let dcop_sc13_w = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc13_w
+let dcop_sc13_l = @m.xsc13.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc13_l
+let dcop_sc12_id = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc12_id
+let dcop_sc12_vds = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc12_vds
+let dcop_sc12_vdsat = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc12_vdsat
+let dcop_sc12_vgs = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc12_vgs
+let dcop_sc12_vth = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc12_vth
+let dcop_sc12_vgsteff = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc12_vgsteff
+let dcop_sc12_gm = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc12_gm
+let dcop_sc12_gds = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc12_gds
+let dcop_sc12_m = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc12_m
+let dcop_sc12_nf = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc12_nf
+let dcop_sc12_w = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc12_w
+let dcop_sc12_l = @m.xsc12.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc12_l
+let dcop_sc15_id = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc15_id
+let dcop_sc15_vds = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc15_vds
+let dcop_sc15_vdsat = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc15_vdsat
+let dcop_sc15_vgs = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc15_vgs
+let dcop_sc15_vth = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc15_vth
+let dcop_sc15_vgsteff = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc15_vgsteff
+let dcop_sc15_gm = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc15_gm
+let dcop_sc15_gds = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc15_gds
+let dcop_sc15_m = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc15_m
+let dcop_sc15_nf = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc15_nf
+let dcop_sc15_w = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc15_w
+let dcop_sc15_l = @m.xsc15.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc15_l
+let dcop_sc14_id = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[id]
+print dcop_sc14_id
+let dcop_sc14_vds = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[vds]
+print dcop_sc14_vds
+let dcop_sc14_vdsat = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+print dcop_sc14_vdsat
+let dcop_sc14_vgs = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[vgs]
+print dcop_sc14_vgs
+let dcop_sc14_vth = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[vth]
+print dcop_sc14_vth
+let dcop_sc14_vgsteff = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[vgsteff]
+print dcop_sc14_vgsteff
+let dcop_sc14_gm = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[gm]
+print dcop_sc14_gm
+let dcop_sc14_gds = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[gds]
+print dcop_sc14_gds
+let dcop_sc14_m = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[m]
+print dcop_sc14_m
+let dcop_sc14_nf = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[nf]
+print dcop_sc14_nf
+let dcop_sc14_w = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[w]
+print dcop_sc14_w
+let dcop_sc14_l = @m.xsc14.msky130_fd_pr__pfet_01v8_lvt[l]
+print dcop_sc14_l
+let dcop_sc11_id = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[id]
+print dcop_sc11_id
+let dcop_sc11_vds = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[vds]
+print dcop_sc11_vds
+let dcop_sc11_vdsat = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+print dcop_sc11_vdsat
+let dcop_sc11_vgs = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[vgs]
+print dcop_sc11_vgs
+let dcop_sc11_vth = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[vth]
+print dcop_sc11_vth
+let dcop_sc11_vgsteff = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[vgsteff]
+print dcop_sc11_vgsteff
+let dcop_sc11_gm = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[gm]
+print dcop_sc11_gm
+let dcop_sc11_gds = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[gds]
+print dcop_sc11_gds
+let dcop_sc11_m = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[m]
+print dcop_sc11_m
+let dcop_sc11_nf = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[nf]
+print dcop_sc11_nf
+let dcop_sc11_w = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[w]
+print dcop_sc11_w
+let dcop_sc11_l = @m.xsc11.msky130_fd_pr__pfet_01v8_lvt[l]
+print dcop_sc11_l
+let dcop_sc10_id = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[id]
+print dcop_sc10_id
+let dcop_sc10_vds = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[vds]
+print dcop_sc10_vds
+let dcop_sc10_vdsat = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+print dcop_sc10_vdsat
+let dcop_sc10_vgs = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[vgs]
+print dcop_sc10_vgs
+let dcop_sc10_vth = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[vth]
+print dcop_sc10_vth
+let dcop_sc10_vgsteff = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[vgsteff]
+print dcop_sc10_vgsteff
+let dcop_sc10_gm = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[gm]
+print dcop_sc10_gm
+let dcop_sc10_gds = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[gds]
+print dcop_sc10_gds
+let dcop_sc10_m = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[m]
+print dcop_sc10_m
+let dcop_sc10_nf = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[nf]
+print dcop_sc10_nf
+let dcop_sc10_w = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[w]
+print dcop_sc10_w
+let dcop_sc10_l = @m.xsc10.msky130_fd_pr__pfet_01v8_lvt[l]
+print dcop_sc10_l
+let dcop_sc2_id = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc2_id
+let dcop_sc2_vds = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc2_vds
+let dcop_sc2_vdsat = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc2_vdsat
+let dcop_sc2_vgs = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc2_vgs
+let dcop_sc2_vth = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc2_vth
+let dcop_sc2_vgsteff = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc2_vgsteff
+let dcop_sc2_gm = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc2_gm
+let dcop_sc2_gds = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc2_gds
+let dcop_sc2_m = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc2_m
+let dcop_sc2_nf = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc2_nf
+let dcop_sc2_w = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc2_w
+let dcop_sc2_l = @m.xsc2.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc2_l
+let dcop_sc1_id = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc1_id
+let dcop_sc1_vds = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc1_vds
+let dcop_sc1_vdsat = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc1_vdsat
+let dcop_sc1_vgs = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc1_vgs
+let dcop_sc1_vth = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc1_vth
+let dcop_sc1_vgsteff = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc1_vgsteff
+let dcop_sc1_gm = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc1_gm
+let dcop_sc1_gds = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc1_gds
+let dcop_sc1_m = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc1_m
+let dcop_sc1_nf = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc1_nf
+let dcop_sc1_w = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc1_w
+let dcop_sc1_l = @m.xsc1.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc1_l
+let dcop_sc3_id = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc3_id
+let dcop_sc3_vds = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc3_vds
+let dcop_sc3_vdsat = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc3_vdsat
+let dcop_sc3_vgs = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc3_vgs
+let dcop_sc3_vth = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc3_vth
+let dcop_sc3_vgsteff = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc3_vgsteff
+let dcop_sc3_gm = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc3_gm
+let dcop_sc3_gds = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc3_gds
+let dcop_sc3_m = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc3_m
+let dcop_sc3_nf = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc3_nf
+let dcop_sc3_w = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc3_w
+let dcop_sc3_l = @m.xsc3.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc3_l
+let dcop_sc5_id = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[id]
+print dcop_sc5_id
+let dcop_sc5_vds = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[vds]
+print dcop_sc5_vds
+let dcop_sc5_vdsat = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[vdsat]
+print dcop_sc5_vdsat
+let dcop_sc5_vgs = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[vgs]
+print dcop_sc5_vgs
+let dcop_sc5_vth = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[vth]
+print dcop_sc5_vth
+let dcop_sc5_vgsteff = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[vgsteff]
+print dcop_sc5_vgsteff
+let dcop_sc5_gm = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[gm]
+print dcop_sc5_gm
+let dcop_sc5_gds = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[gds]
+print dcop_sc5_gds
+let dcop_sc5_m = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[m]
+print dcop_sc5_m
+let dcop_sc5_nf = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[nf]
+print dcop_sc5_nf
+let dcop_sc5_w = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[w]
+print dcop_sc5_w
+let dcop_sc5_l = @m.xsc5.msky130_fd_pr__nfet_01v8_lvt[l]
+print dcop_sc5_l
+let dcop_sc4_id = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[id]
+print dcop_sc4_id
+let dcop_sc4_vds = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[vds]
+print dcop_sc4_vds
+let dcop_sc4_vdsat = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+print dcop_sc4_vdsat
+let dcop_sc4_vgs = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[vgs]
+print dcop_sc4_vgs
+let dcop_sc4_vth = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[vth]
+print dcop_sc4_vth
+let dcop_sc4_vgsteff = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[vgsteff]
+print dcop_sc4_vgsteff
+let dcop_sc4_gm = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[gm]
+print dcop_sc4_gm
+let dcop_sc4_gds = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[gds]
+print dcop_sc4_gds
+let dcop_sc4_m = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[m]
+print dcop_sc4_m
+let dcop_sc4_nf = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[nf]
+print dcop_sc4_nf
+let dcop_sc4_w = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[w]
+print dcop_sc4_w
+let dcop_sc4_l = @m.xsc4.msky130_fd_pr__pfet_01v8_lvt[l]
+print dcop_sc4_l
+let dcop_node_n1 = v("Net-_SC1-Pad1_")
+print dcop_node_n1
+let dcop_node_n2 = v("/Vb")
+print dcop_node_n2
+let dcop_node_n3 = v("/VDD")
+print dcop_node_n3
+let dcop_node_n4 = v("Net-_SC4-Pad2_")
+print dcop_node_n4
+let dcop_node_n5 = v("/Vc")
+print dcop_node_n5
+let dcop_node_n6 = v("/Vd")
+print dcop_node_n6
+let dcop_node_n7 = v("Net-_SC8-Pad3_")
+print dcop_node_n7
+let dcop_node_n8 = v("/VSS")
+print dcop_node_n8
+let dcop_node_n9 = v("/Va")
+print dcop_node_n9
+let dcop_node_n10 = v("Net-_SC12-Pad3_")
+print dcop_node_n10
+let dcop_node_n11 = v("Net-_SC11-Pad1_")
+print dcop_node_n11
+let dcop_node_n12 = v("/Vout2")
+print dcop_node_n12
+let dcop_node_n13 = v("/Ve")
+print dcop_node_n13
+let dcop_node_n14 = v("Net-_SC10-Pad1_")
+print dcop_node_n14
+let dcop_node_n15 = v("Net-_SC1-Pad3_")
+print dcop_node_n15
+let dcop_node_n16 = v("/Vinp")
+print dcop_node_n16
+let dcop_node_n17 = v("/Vinn")
+print dcop_node_n17
+let dcop_node_n18 = v("/Vout1")
+print dcop_node_n18
+let dcop_node_n19 = v("vocm")
+print dcop_node_n19
+let dcop_node_n20 = v("vdout")
+print dcop_node_n20
+set numdgt=6
+echo BENCH_DC_OP_END_V1
+set numdgt=12
+let power_mw = -1800*i(vdd1)
+let bias_power_mw = 1800*i(vgp)
+let output_cm = v(vocm)
+let reference_ua = 1e6*i(v.xgen.vrefsense)
+let sink_v = v("xgen.Net-_I1-Pad2_")
+print power_mw bias_power_mw output_cm reference_ua sink_v
+ac dec 100 1 1G
+let gdb = db(v(vdout)/v(vdiff))
+meas ac gain_db find gdb at=1
+let target = gain_db - 3
+meas ac bw_hz when gdb=target fall=1
+meas ac unity_hz when gdb=0 fall=1
+quit
+.endc
+.end

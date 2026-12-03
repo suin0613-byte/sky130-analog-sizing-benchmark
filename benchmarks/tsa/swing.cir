@@ -1,0 +1,293 @@
+.title SKY130 Two-Stage Op-Amp - Model-Saturation-Limited DC Output Swing
+
+* SKY130 TT model
+.lib "@SKY130_MODEL_LIBRARY@" tt
+* SKY130 unit convention:
+* PDK enables SCALE=1e-6, so MOS W/L are bare numbers in micrometers.
+* Example: w=1 l=1 means 1 um / 1 um. Do NOT write 1u here.
+
+.param VDD=1.8
+.param VCM=0.9
+.param IBIAS=234.2542891164402u
+
+* Fixed unit device geometry
+.param W_UNIT=1
+.param L_UNIT=1
+.param W_2ND_P=0.8
+.param L_2ND_P=0.42
+.param W_2ND_N=0.61
+.param L_2ND_N=0.26
+* Integer parallel multiplicity variables
+.param M_IN=139
+.param M_PM=126
+.param M_BIAS=228
+.param M_2ND_P=45
+.param M_2ND_N=155
+
+* PMOS current-mirror load
+XSC5 Net-_SC5-Pad1_ Net-_SC2-Pad1_ /vdd /vdd sky130_fd_pr__pfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_PM}
+XSC3 Net-_SC2-Pad1_ Net-_SC2-Pad1_ /vdd /vdd sky130_fd_pr__pfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_PM}
+
+* NMOS differential input pair
+XSC6 Net-_SC5-Pad1_ /vin- Net-_SC2-Pad3_ /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_IN}
+XSC2 Net-_SC2-Pad1_ /vin+ Net-_SC2-Pad3_ /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_IN}
+
+* Bias / tail-current devices
+XSC1 /va /va /vss /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_BIAS}
+XSC4 Net-_SC2-Pad3_ /va /vss /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_BIAS}
+
+* Second stage
+XSC7 /vout Net-_SC5-Pad1_ /vdd /vdd sky130_fd_pr__pfet_01v8 w={W_2ND_P} l={L_2ND_P} nf=1 m={M_2ND_P}
+XSC8 /vout /va /vss /vss sky130_fd_pr__nfet_01v8 w={W_2ND_N} l={L_2ND_N} nf=1 m={M_2ND_N}
+
+* Bias current source: VDD -> Va
+I1 /vdd /va DC {IBIAS}
+
+* Supplies
+VDD1 /vdd 0 DC {VDD}
+VSS1 /vss 0 DC 0
+
+* Symmetric DC differential drive: Vin+ = VCM + VDIFF/2, Vin- = VCM - VDIFF/2.
+* VCM stays 0.9 V throughout. VDIFF is the swept independent voltage source.
+VCM1 vcm 0 DC {VCM}
+VDIFF vdiff 0 DC 0
+EINP /vin+ vcm vdiff 0 0.5
+EINN /vin- vcm vdiff 0 -0.5
+
+* Official output swing: one continuous interval where BOTH SC7 and SC8
+* satisfy BSIM4v5 vds >= vdsat. Verified @vds is polarity-normalized:
+* SC7 PMOS: VSD = VDD - Vout, SC8 NMOS: VDS = Vout - VSS.
+* No long-channel VGS-VTH approximation and no assertion about THD/linearity.
+* Coarse 1mV sweep -> local 10uV candidate envelope -> <=1nV boundary brackets.
+* Boundary OP probes use alter's numeric expression (not rounded $& text).
+* Multiple detected intervals or missing OP evidence emit NO official metric.
+* DC full-range extrema are diagnostic only. All analyses share one process.
+.control
+set numdgt=12
+setplot const
+let fine_step = 1e-05
+let boundary_tolerance = 1e-09
+let candidate_first = -1
+let candidate_found = 0
+let candidate_last = -1
+let sample_count = 0
+let interval_count = 0
+let previous_valid = 0
+let first_valid = -1
+let last_valid = -1
+let vout_sat_min = 2
+let vout_sat_max = -1
+let measurement_ok = 0
+let dc_range_vout_max = 0
+let dc_range_vout_min = 0
+let dc_range_vpp = 0
+let end_actual_vdiff = 0
+let end_bracket_width = 0
+let end_outside = 0
+let end_outside_valid = 0
+let end_sc7_id = 0
+let end_sc7_margin = -2
+let end_sc7_vdsat = 0
+let end_sc8_id = 0
+let end_sc8_margin = -2
+let end_sc8_vdsat = 0
+let end_vout = 0
+let midpoint = 0
+let output_swing_vpp = 0
+let sampled_swing_vpp = 0
+let sampled_vout_sat_max = 0
+let sampled_vout_sat_min = 0
+let start_actual_vdiff = 0
+let start_bracket_width = 0
+let start_outside = 0
+let start_outside_valid = 0
+let start_sc7_id = 0
+let start_sc7_margin = -2
+let start_sc7_vdsat = 0
+let start_sc8_id = 0
+let start_sc8_margin = -2
+let start_sc8_vdsat = 0
+let start_vout = 0
+let vdiff_sat_end = 0
+let vdiff_sat_start = 0
+save v(/vout) v(vdiff) v(/vin+) v(/vin-) @m.xsc7.msky130_fd_pr__pfet_01v8[vds] @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat] @m.xsc8.msky130_fd_pr__nfet_01v8[vds] @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat] @m.xsc7.msky130_fd_pr__pfet_01v8[id] @m.xsc8.msky130_fd_pr__nfet_01v8[id]
+dc VDIFF -0.2 0.2 0.001
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+let dc_range_vout_min = vecmin(v(/vout))
+let dc_range_vout_max = vecmax(v(/vout))
+let dc_range_vpp = dc_range_vout_max - dc_range_vout_min
+* Reject missing/scalar OP vectors, unexpected polarity or nonpositive VDSAT.
+if (length(@m.xsc7.msky130_fd_pr__pfet_01v8[vds]) = 401) & (length(@m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]) = 401) & (length(@m.xsc8.msky130_fd_pr__nfet_01v8[vds]) = 401) & (length(@m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]) = 401)
+  if (vecmin(@m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]) > 0) & (vecmin(@m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]) > 0) & (vecmax(abs(@m.xsc7.msky130_fd_pr__pfet_01v8[vds] - (1.8-v(/vout)))) < 1e-8) & (vecmax(abs(@m.xsc8.msky130_fd_pr__nfet_01v8[vds] - v(/vout))) < 1e-8)
+    let measurement_ok = 1
+  end
+end
+* Candidate cells include sign crossings even if neither endpoint is both valid.
+* This avoids losing a valid interval narrower than the coarse step.
+let i = 0
+while i < 400
+  if ((sc7_margin[i] >= 0) | (sc7_margin[i+1] >= 0)) & ((sc8_margin[i] >= 0) | (sc8_margin[i+1] >= 0))
+    if candidate_found = 0
+      let candidate_first = v(vdiff)[i]
+      let candidate_found = 1
+    end
+    let candidate_last = v(vdiff)[i+1]
+  end
+  let i = i + 1
+end
+if (measurement_ok = 1) & (candidate_found = 1)
+  dc VDIFF $&candidate_first $&candidate_last $&fine_step
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+  let sample_count = length(v(/vout))
+  let i = 0
+  while i < sample_count
+    if both_sat[i]
+      if previous_valid = 0
+        let interval_count = interval_count + 1
+        echo SAT_INTERVAL_BEGIN $&i
+        print v(vdiff)[i] v(/vout)[i]
+      end
+      if first_valid < 0
+        let first_valid = i
+      end
+      let last_valid = i
+      let vout_sat_min = min(vout_sat_min, v(/vout)[i])
+      let vout_sat_max = max(vout_sat_max, v(/vout)[i])
+    else
+      if previous_valid = 1
+        echo SAT_INTERVAL_END
+        print v(vdiff)[i-1] v(/vout)[i-1]
+      end
+    end
+    let previous_valid = both_sat[i]
+    let i = i + 1
+  end
+  if previous_valid = 1
+    echo SAT_INTERVAL_END
+    print v(vdiff)[i-1] v(/vout)[i-1]
+  end
+  if interval_count = 1
+    let sampled_vout_sat_min = vout_sat_min
+    let sampled_vout_sat_max = vout_sat_max
+    let sampled_swing_vpp = vout_sat_max - vout_sat_min
+    let vdiff_sat_start = v(vdiff)[first_valid]
+    let vdiff_sat_end = v(vdiff)[last_valid]
+    let start_outside = vdiff_sat_start
+    let end_outside = vdiff_sat_end
+    if first_valid > 0
+      let start_outside = v(vdiff)[first_valid-1]
+    end
+    if last_valid < (sample_count-1)
+      let end_outside = v(vdiff)[last_valid+1]
+    end
+    * Bisect a bracket consisting of one outside and one both-saturated point.
+    while abs(start_outside - vdiff_sat_start) > boundary_tolerance
+      let midpoint = (start_outside + vdiff_sat_start) / 2
+      alter VDIFF dc = midpoint
+      op
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+      if both_sat
+        let vdiff_sat_start = midpoint
+        let vout_sat_min = min(vout_sat_min, v(/vout))
+        let vout_sat_max = max(vout_sat_max, v(/vout))
+      else
+        let start_outside = midpoint
+      end
+    end
+    * Bisect a bracket consisting of one outside and one both-saturated point.
+    while abs(end_outside - vdiff_sat_end) > boundary_tolerance
+      let midpoint = (end_outside + vdiff_sat_end) / 2
+      alter VDIFF dc = midpoint
+      op
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+      if both_sat
+        let vdiff_sat_end = midpoint
+        let vout_sat_min = min(vout_sat_min, v(/vout))
+        let vout_sat_max = max(vout_sat_max, v(/vout))
+      else
+        let end_outside = midpoint
+      end
+    end
+    let start_bracket_width = abs(start_outside-vdiff_sat_start)
+    let end_bracket_width = abs(end_outside-vdiff_sat_end)
+    * Re-query both final valid endpoints, and emit evidence of their margins.
+    alter VDIFF dc = vdiff_sat_start
+    op
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+    let start_sc7_margin = sc7_margin
+    let start_sc8_margin = sc8_margin
+    let start_vout = v(/vout)
+    let start_actual_vdiff = v(vdiff)
+    let start_sc7_vdsat = @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+    let start_sc8_vdsat = @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+    let start_sc7_id = @m.xsc7.msky130_fd_pr__pfet_01v8[id]
+    let start_sc8_id = @m.xsc8.msky130_fd_pr__nfet_01v8[id]
+    alter VDIFF dc = vdiff_sat_end
+    op
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+    let end_sc7_margin = sc7_margin
+    let end_sc8_margin = sc8_margin
+    let end_vout = v(/vout)
+    let end_actual_vdiff = v(vdiff)
+    let end_sc7_vdsat = @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+    let end_sc8_vdsat = @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+    let end_sc7_id = @m.xsc7.msky130_fd_pr__pfet_01v8[id]
+    let end_sc8_id = @m.xsc8.msky130_fd_pr__nfet_01v8[id]
+    let start_outside_valid = 0
+    let end_outside_valid = 0
+    if start_bracket_width > 0
+      let start_outside_valid = 1
+      alter VDIFF dc = start_outside
+      op
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+      let start_outside_valid = both_sat
+    end
+    if end_bracket_width > 0
+      let end_outside_valid = 1
+      alter VDIFF dc = end_outside
+      op
+let sc7_margin = @m.xsc7.msky130_fd_pr__pfet_01v8[vds] - @m.xsc7.msky130_fd_pr__pfet_01v8[vdsat]
+let sc8_margin = @m.xsc8.msky130_fd_pr__nfet_01v8[vds] - @m.xsc8.msky130_fd_pr__nfet_01v8[vdsat]
+let both_sat = (sc7_margin >= 0) & (sc8_margin >= 0)
+
+      let end_outside_valid = both_sat
+    end
+    if (measurement_ok = 1) & (start_sc7_margin >= 0) & (start_sc8_margin >= 0) & (end_sc7_margin >= 0) & (end_sc8_margin >= 0) & (start_outside_valid = 0) & (end_outside_valid = 0) & (abs(start_actual_vdiff-vdiff_sat_start) < 1e-14) & (abs(end_actual_vdiff-vdiff_sat_end) < 1e-14)
+      let output_swing_vpp = vout_sat_max - vout_sat_min
+      setplot const
+      print vout_sat_min vout_sat_max output_swing_vpp vdiff_sat_start vdiff_sat_end start_outside end_outside start_bracket_width end_bracket_width start_sc7_margin start_sc8_margin end_sc7_margin end_sc8_margin start_vout end_vout start_actual_vdiff end_actual_vdiff start_sc7_vdsat start_sc8_vdsat end_sc7_vdsat end_sc8_vdsat start_sc7_id start_sc8_id end_sc7_id end_sc8_id sampled_vout_sat_min sampled_vout_sat_max sampled_swing_vpp start_outside_valid end_outside_valid
+    else
+      echo SATURATION_MEASUREMENT_FAILED endpoint_validation
+    end
+  else
+    echo SATURATION_MEASUREMENT_FAILED absent_or_disconnected_intervals
+  end
+else
+  echo SATURATION_MEASUREMENT_FAILED unavailable_OP_or_no_candidate
+end
+setplot const
+print dc_range_vout_min dc_range_vout_max dc_range_vpp interval_count fine_step boundary_tolerance sample_count
+setplot dc1
+.endc
+.end

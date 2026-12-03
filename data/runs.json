@@ -1,0 +1,50 @@
+{
+  "tsa_bo": {
+    "evaluations": 500,
+    "dc_valid": 36,
+    "full_feasible": 2,
+    "first_full_feasible": 409,
+    "ngspice_starts": 1500,
+    "ngspice_returns": 1500
+  },
+  "tsa_rl": {
+    "evaluations": 500,
+    "dc_valid": 139,
+    "full_feasible": 62,
+    "first_full_feasible": 31,
+    "ngspice_starts": 1500,
+    "ngspice_returns": 1500
+  },
+  "tsa_llm": {
+    "evaluations": 500,
+    "dc_valid": 477,
+    "full_feasible": 205,
+    "first_full_feasible": 180,
+    "ngspice_starts": 1500,
+    "ngspice_returns": 1500
+  },
+  "fda_bo": {
+    "evaluations": 2700,
+    "dc_valid": 1128,
+    "full_feasible": 0,
+    "first_full_feasible": null,
+    "ngspice_starts": 6663,
+    "ngspice_returns": 6663
+  },
+  "fda_rl": {
+    "evaluations": 2700,
+    "dc_valid": 556,
+    "full_feasible": 0,
+    "first_full_feasible": null,
+    "ngspice_starts": 7291,
+    "ngspice_returns": 7291
+  },
+  "fda_llm": {
+    "evaluations": 200,
+    "dc_valid": 113,
+    "full_feasible": 24,
+    "first_full_feasible": 148,
+    "ngspice_starts": 499,
+    "ngspice_returns": 499
+  }
+}

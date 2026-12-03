@@ -1,0 +1,75 @@
+.title SKY130 Two-Stage Op-Amp - Open Load - Verified Unit Convention
+
+* SKY130 TT model
+.lib "@SKY130_MODEL_LIBRARY@" tt
+* SKY130 unit convention:
+* PDK enables SCALE=1e-6, so MOS W/L are bare numbers in micrometers.
+* Example: w=1 l=1 means 1 um / 1 um. Do NOT write 1u here.
+
+.param VDD=1.8
+.param VCM=0.9
+.param IBIAS=234.2542891164402u
+
+* Fixed unit device geometry
+.param W_UNIT=1
+.param L_UNIT=1
+.param W_2ND_P=0.8
+.param L_2ND_P=0.42
+.param W_2ND_N=0.61
+.param L_2ND_N=0.26
+* Integer parallel multiplicity variables
+.param M_IN=139
+.param M_PM=126
+.param M_BIAS=228
+.param M_2ND_P=45
+.param M_2ND_N=155
+
+* PMOS current-mirror load
+XSC5 Net-_SC5-Pad1_ Net-_SC2-Pad1_ /vdd /vdd sky130_fd_pr__pfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_PM}
+XSC3 Net-_SC2-Pad1_ Net-_SC2-Pad1_ /vdd /vdd sky130_fd_pr__pfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_PM}
+
+* NMOS differential input pair
+XSC6 Net-_SC5-Pad1_ /vin- Net-_SC2-Pad3_ /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_IN}
+XSC2 Net-_SC2-Pad1_ /vin+ Net-_SC2-Pad3_ /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_IN}
+
+* Bias / tail-current devices
+XSC1 /va /va /vss /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_BIAS}
+XSC4 Net-_SC2-Pad3_ /va /vss /vss sky130_fd_pr__nfet_01v8 w={W_UNIT} l={L_UNIT} nf=1 m={M_BIAS}
+
+* Second stage
+XSC7 /vout Net-_SC5-Pad1_ /vdd /vdd sky130_fd_pr__pfet_01v8 w={W_2ND_P} l={L_2ND_P} nf=1 m={M_2ND_P}
+XSC8 /vout /va /vss /vss sky130_fd_pr__nfet_01v8 w={W_2ND_N} l={L_2ND_N} nf=1 m={M_2ND_N}
+
+* Bias current source: VDD -> Va
+I1 /vdd /va DC {IBIAS}
+
+* Supplies
+VDD1 /vdd 0 DC {VDD}
+VSS1 /vss 0 DC 0
+
+* Differential input
+VINP /vin+ Net-_VIN+1-Pad2_ DC {VCM}
+VINN /vin- Net-_VIN-1-Pad2_ DC {VCM}
+VACP Net-_VIN+1-Pad2_ 0 DC 0 AC 0.5 0
+VACN Net-_VIN-1-Pad2_ 0 DC 0 AC 0.5 180
+
+* Open-load condition
+
+CL /vout 0 10p
+.ac dec 100 1 1G
+
+.control
+op
+let power_mw = abs(v(/vdd)*i(VDD1))*1e3
+let vout_dc = v(/vout)
+print vout_dc power_mw
+
+run
+meas ac gain_db FIND vdb(/vout) AT=1
+let gain_3db = gain_db - 3
+meas ac bw_3db WHEN vdb(/vout)=gain_3db FALL=1
+meas ac ugf WHEN vdb(/vout)=0 FALL=1
+print gain_db bw_3db ugf
+.endc
+
+.end
